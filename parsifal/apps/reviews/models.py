@@ -463,6 +463,11 @@ class DataExtraction(models.Model):
     value = models.TextField(blank=True, null=True)
     select_values = models.ManyToManyField(DataExtractionLookup)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["article", "field"], name="unique_data_extraction_per_article_field"),
+        ]
+
     def _set_boolean_value(self, value):
         if value:
             if value in ["True", "False"]:

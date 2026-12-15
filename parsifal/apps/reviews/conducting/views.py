@@ -1275,7 +1275,9 @@ def export_data_extraction(request):
             ]
             for field in data_extraction_fields:
                 try:
-                    de = DataExtraction.objects.get(article=article, field=field)
+                    de = DataExtraction.objects.filter(article=article, field=field).first()
+                    if de is None:
+                        raise DataExtraction.DoesNotExist
                     if de.field.field_type == DataExtractionField.DATE_FIELD:
                         field_value = de.get_date_value_as_string()
                     elif de.field.field_type == DataExtractionField.SELECT_ONE_FIELD:
